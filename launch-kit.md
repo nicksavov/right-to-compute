@@ -1,7 +1,7 @@
 # Right to Compute Amendment: launch kit
 
 Hashtag: **#RightToCompute** (secondary: #CodeIsSpeech, #OpenSource)
-Link: `[SITE URL]`, filled in once GitHub Pages is live.
+Link: https://nicksavov.github.io/right-to-compute/
 
 ## Launch posts
 
@@ -18,12 +18,12 @@ Section 2 keeps laws against using it for crimes. Protect the tools, punish the 
 
 4/ Code is already treated as speech in court, but those rulings are narrow and can be reversed. Montana passed a Right to Compute law in 2025. It's time to make it permanent.
 
-5/ The ask: tell your representative and senators to introduce the Right to Compute Amendment in the new Congress. Add your name here: [SITE URL]
+5/ The ask: tell your representative and senators to introduce the Right to Compute Amendment in the new Congress. Add your name here: https://nicksavov.github.io/right-to-compute/
 RT if your code should be yours. #RightToCompute
 
 ### X / Twitter (single posts to rotate)
 
-- Protect the tools. Punish the crimes. #RightToCompute [SITE URL]
+- Protect the tools. Punish the crimes. #RightToCompute https://nicksavov.github.io/right-to-compute/
 - If you need permission to run code on your own computer, you don't own your computer. #RightToCompute
 - Code is speech. Keep it free. #CodeIsSpeech #RightToCompute
 - The printing press got the First Amendment. AI and open source deserve the same. #RightToCompute
@@ -34,7 +34,7 @@ What if you needed a government license to run AI on your own computer?
 
 That's where some proposals are heading. I'm starting a campaign for the Right to Compute Amendment, which would protect every American's right to build, use and share computers, AI and open-source software, while keeping laws against using technology to commit crimes.
 
-The first step is simple: get one member of Congress to introduce it. If you agree, add your name and share this with a friend: [SITE URL] #RightToCompute
+The first step is simple: get one member of Congress to introduce it. If you agree, add your name and share this with a friend: https://nicksavov.github.io/right-to-compute/ #RightToCompute
 
 ### LinkedIn
 
@@ -49,7 +49,7 @@ Why it matters for builders:
 • Makes "code is speech" permanent
 • Leaves room to punish misuse, not tools
 
-The near-term goal is getting it introduced in the new Congress. If you work in tech, AI or open source, I'd value your support and your pushback. [SITE URL] #RightToCompute #OpenSource #AI
+The near-term goal is getting it introduced in the new Congress. If you work in tech, AI or open source, I'd value your support and your pushback. https://nicksavov.github.io/right-to-compute/ #RightToCompute #OpenSource #AI
 
 ## Poll to test the slogan (run in week 1 on X and LinkedIn)
 

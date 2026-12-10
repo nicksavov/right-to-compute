@@ -31,6 +31,14 @@
   .muted { color:var(--muted); font-size:.95rem; }
   footer { margin-top:64px; border-top:1px solid var(--line); padding-top:20px; }
   a { color:var(--accent); }
+  .signup { display:grid; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; }
+  .signup label { display:grid; gap:6px; font-weight:600; }
+  .signup label.check { display:flex; gap:8px; align-items:center; font-weight:400; }
+  .signup input[type=text], .signup input[type=email] { font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); }
+  .signup button { font:inherit; cursor:pointer; justify-self:start; }
+  .signup button:disabled { opacity:.6; cursor:wait; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+  #signup-msg { margin:0; min-height:1.4em; }
 </style>
 </head>
 <body>
@@ -44,7 +52,6 @@
   </blockquote>
 
   <div class="actions">
-    <!-- TODO: replace href with the sign-up form URL before launch -->
     <a class="btn primary" href="#sign" id="sign-link">Add your name</a>
     <a class="btn" href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">Find your representative</a>
     <a class="btn" href="https://www.senate.gov/senators/senators-contact.htm" target="_blank" rel="noopener">Find your senators</a>
@@ -67,8 +74,17 @@
 
   <h2 id="sign">Add your name</h2>
   <p>Sign up to show Congress how many people want this, and get one email when there's something to act on.</p>
-  <!-- TODO: embed or link the sign-up form here before launch -->
-  <p class="muted">Sign-up form coming soon.</p>
+  <form id="signup-form" class="signup" novalidate>
+    <label>Name<input name="name" type="text" autocomplete="name" required maxlength="100"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label>ZIP code <span class="muted">(so we can show Congress where support comes from)</span><input name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" pattern="\d{5}(-\d{4})?"></label>
+    <label class="check"><input name="updates" type="checkbox" checked> Email me when there's something to act on</label>
+    <input name="website" type="text" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <button class="btn primary" type="submit">Add my name</button>
+    <p id="signup-msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="muted" id="signup-count"></p>
+  <p class="muted">We'll only use your details for this campaign and never sell them.</p>
 
   <h2>Common questions</h2>
   <details><summary>Couldn't powerful AI be dangerous?</summary>
@@ -86,5 +102,33 @@
     <p>An independent citizen campaign. This site is open source: suggest edits on GitHub.</p>
   </footer>
 </main>
+<script>
+(() => {
+  const API = "https://right-to-compute-signups.righttocompute.workers.dev";
+  const form = document.getElementById("signup-form");
+  const msg = document.getElementById("signup-msg");
+  const countEl = document.getElementById("signup-count");
+  const showCount = n => { if (n > 0) countEl.textContent = n.toLocaleString() + (n === 1 ? " person has" : " people have") + " added their name."; };
+  fetch(API + "/count").then(r => r.json()).then(d => showCount(d.count)).catch(() => {});
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const btn = form.querySelector("button");
+    btn.disabled = true; msg.textContent = "Adding your name...";
+    try {
+      const r = await fetch(API + "/signup", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: f.get("name"), email: f.get("email"), zip: f.get("zip"), updates: f.get("updates") === "on", website: f.get("website") })
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || "Something went wrong.");
+      form.reset(); msg.textContent = "Thank you! You're on the list. Now share it with #RightToCompute.";
+      if (d.count) showCount(d.count);
+    } catch (err) {
+      msg.textContent = err.message || "Something went wrong. Please try again.";
+    } finally { btn.disabled = false; }
+  });
+})();
+</script>
 </body>
 </html>
